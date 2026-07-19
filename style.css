@@ -1,0 +1,374 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  --bg1: #fff1f2;
+  --bg2: #eff6ff;
+  --bg3: #f0fdfa;
+  --surface: #ffffff;
+  --text: #1e1b2e;
+  --muted: #6b6383;
+  --primary: #8b5cf6;
+  --primary-dark: #6d28d9;
+  --pink: #ec4899;
+  --orange: #f97316;
+  --teal: #06b6d4;
+  --yellow: #eab308;
+  --green: #22c55e;
+  --border: #e9d8fd;
+  --error: #dc2626;
+  --error-bg: #fef2f2;
+  --success: #059669;
+  --success-bg: #ecfdf5;
+  --loading-bg: #eef2ff;
+  --shadow: 0 20px 50px rgba(139, 92, 246, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 50%, var(--bg3) 100%);
+  color: var(--text);
+}
+
+.page-shell {
+  padding: 32px 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.card {
+  width: min(840px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: linear-gradient(90deg, var(--pink), var(--orange), var(--yellow), var(--teal), var(--primary));
+}
+
+.hero {
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(90deg, var(--pink), var(--orange));
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin: 0 0 12px;
+}
+
+h1,
+h2 {
+  margin: 0 0 8px;
+  color: var(--primary-dark);
+}
+
+.hero-copy {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.form-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-full {
+  grid-column: 1 / -1;
+}
+
+.fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+label,
+legend {
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: var(--text);
+  background: #fbf9ff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.18);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* each rating gets its own color, red = low, green = high,
+   so the scale is visual and not just plain numbers */
+.radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: #fbf9ff;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.radio-option:nth-of-type(1):has(input:checked) {
+  border-color: #ef4444;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+.radio-option:nth-of-type(2):has(input:checked) {
+  border-color: var(--orange);
+  background: #fff7ed;
+  color: #c2410c;
+}
+.radio-option:nth-of-type(3):has(input:checked) {
+  border-color: var(--yellow);
+  background: #fefce8;
+  color: #a16207;
+}
+.radio-option:nth-of-type(4):has(input:checked) {
+  border-color: var(--teal);
+  background: #ecfeff;
+  color: #0e7490;
+}
+.radio-option:nth-of-type(5):has(input:checked) {
+  border-color: var(--green);
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.radio-option input {
+  width: auto;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+.error {
+  min-height: 1.1em;
+  margin: 0;
+  color: var(--error);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.helper-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.counter {
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.status {
+  margin: 20px 0 16px;
+  border-radius: 12px;
+  padding: 12px 14px;
+  min-height: 48px;
+  display: none;
+  font-weight: 700;
+}
+
+.status.show {
+  display: block;
+}
+
+.status.success {
+  background: var(--success-bg);
+  color: var(--success);
+  border: 2px solid #6ee7b7;
+}
+
+.status.error {
+  background: var(--error-bg);
+  color: var(--error);
+  border: 2px solid #fca5a5;
+}
+
+.status.loading {
+  background: var(--loading-bg);
+  color: var(--primary-dark);
+  border: 2px solid #c4b5fd;
+}
+
+.submit-button {
+  width: 100%;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 18px;
+  background: linear-gradient(90deg, var(--pink), var(--primary), var(--teal));
+  background-size: 200% auto;
+  color: #ffffff;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-position 0.4s ease, transform 0.2s ease;
+  box-shadow: 0 10px 24px rgba(139, 92, 246, 0.4);
+}
+
+.submit-button:hover {
+  background-position: right center;
+  transform: translateY(-1px);
+}
+
+.submit-button:disabled {
+  cursor: wait;
+  opacity: 0.8;
+  transform: none;
+}
+
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-right: 8px;
+  vertical-align: text-bottom;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.posts-section {
+  margin-top: 28px;
+  border-top: 2px dashed var(--border);
+  padding-top: 20px;
+}
+
+.section-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.section-pill {
+  background: linear-gradient(90deg, var(--teal), var(--green));
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.posts-list {
+  display: grid;
+  gap: 10px;
+}
+
+/* rotate a color across the post cards so the list doesn't look flat */
+.post-card {
+  border: 2px solid var(--border);
+  border-left: 5px solid var(--primary);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: #fbf9ff;
+}
+
+.post-card:nth-of-type(2n) {
+  border-left-color: var(--pink);
+}
+
+.post-card:nth-of-type(3n) {
+  border-left-color: var(--teal);
+}
+
+.post-card:nth-of-type(5n) {
+  border-left-color: var(--orange);
+}
+
+.post-card strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--primary-dark);
+}
+
+.post-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 24px 18px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .helper-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
