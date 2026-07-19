@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Intern Feedback Form</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="card" aria-labelledby="form-title">
+        <header class="hero">
+          <p class="eyebrow">Session 3 - Frontend to Backend</p>
+          <h1 id="form-title">Intern Feedback Form</h1>
+          <p class="hero-copy">
+            Tell us about your week. Fill in the form and submit your feedback.
+          </p>
+        </header>
+
+        <form id="feedbackForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="fullName">Full name</label>
+              <input id="fullName" name="fullName" type="text" autocomplete="name" placeholder="Enter your full name" />
+              <p class="error" id="fullNameError" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="Enter your email address" />
+              <p class="error" id="emailError" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category" name="category">
+                <option value="">Choose a category</option>
+                <option value="General">General</option>
+                <option value="Bug report">Bug report</option>
+                <option value="Suggestion">Suggestion</option>
+              </select>
+              <p class="error" id="categoryError" aria-live="polite"></p>
+            </div>
+
+            <fieldset class="field fieldset">
+              <legend>Rating</legend>
+              <div class="radio-group" role="radiogroup" aria-label="Rating">
+                <label class="radio-option" for="rating1">
+                  <input id="rating1" name="rating" type="radio" value="1" />
+                  <span>1</span>
+                </label>
+                <label class="radio-option" for="rating2">
+                  <input id="rating2" name="rating" type="radio" value="2" />
+                  <span>2</span>
+                </label>
+                <label class="radio-option" for="rating3">
+                  <input id="rating3" name="rating" type="radio" value="3" />
+                  <span>3</span>
+                </label>
+                <label class="radio-option" for="rating4">
+                  <input id="rating4" name="rating" type="radio" value="4" />
+                  <span>4</span>
+                </label>
+                <label class="radio-option" for="rating5">
+                  <input id="rating5" name="rating" type="radio" value="5" />
+                  <span>5</span>
+                </label>
+              </div>
+              <p class="error" id="ratingError" aria-live="polite"></p>
+            </fieldset>
+
+            <div class="field field-full">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="6" placeholder="Write your message here"></textarea>
+              <div class="helper-row">
+                <p class="error" id="messageError" aria-live="polite"></p>
+                <span class="counter" id="messageCounter">0 / 500</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="status" id="formStatus" role="status" aria-live="polite"></div>
+
+          <button id="submitButton" class="submit-button" type="submit">
+            Submit feedback
+          </button>
+        </form>
+
+        <section class="posts-section" aria-labelledby="posts-title">
+          <div class="section-title-row">
+            <h2 id="posts-title">Recent feedback</h2>
+            <span class="section-pill">Bonus</span>
+          </div>
+          <div id="postsList" class="posts-list">Loading recent feedback…</div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
