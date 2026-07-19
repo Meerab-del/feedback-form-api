@@ -1,4 +1,6 @@
-<img width="769" height="77" alt="image" src="https://github.com/user-attachments/assets/1e1cf9e4-8510-4014-88e9-5c23d1824f8b" /># Intern Feedback Form
+<img width="769" height="77" alt="image" src="https://github.com/user-attachments/assets/1e1cf9e4-8510-4014-88e9-5c23d1824f8b" />
+
+# Intern Feedback Form
 
 This is a simple beginner-friendly feedback form. It lets a user enter their name, email, category, rating, and message. The form checks the input, sends it to a mock API, and shows clear messages for loading, success, and errors.
 
@@ -36,10 +38,11 @@ This project uses JSONPlaceholder at `https://jsonplaceholder.typicode.com/posts
 ## Screenshots
 
 - Validation errors:<img width="782" height="672" alt="failure" src="https://github.com/user-attachments/assets/c34ba362-1a5c-4be5-981c-9f11a4184eff" />
+- Success state: <img width="768" height="82" alt="success" src="https://github.com/user-attachments/assets/33865046-2d32-4046-881d-f94394593515" />
 
+## Live demo
 
-- Success state: <img width="768" height="82" alt="sucess" src="https://github.com/user-attachments/assets/33865046-2d32-4046-881d-f94394593515" />
-
+Live link: https://feedback-form-api-lovat.vercel.app/
 
 ## What I learned
 
